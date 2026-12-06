@@ -118,3 +118,29 @@ custom_components/modbus_relay/
 ├── strings.json / translations/
 └── services.yaml
 ```
+
+## 新 HA 主机部署记录（2026-12-06）
+
+当前部署环境：
+
+- HA 2026.12.0，Debian + Docker，config 目录 `/srv/homeassistant`。
+- 集成路径：`/srv/homeassistant/custom_components/modbus_relay/`。
+- 已建条目：host `192.168.110.254`、port `23`、站号 `1`、16 路、名称「灯光继电器」，
+  当前 `read_state=False`（模块未接电，无法回读），实体
+  `switch.deng_guang_ji_dian_qi_ch1` ~ `ch16`。
+
+**透传设备（有人物联网 USR-TCP232-304，192.168.110.254）**：
+
+- Web 管理地址 `http://192.168.110.254/`，账号 `admin` / `admin`。
+- 已把它从 TCP Client（原去连旧 HA 的 `192.168.0.201:8234`）改为
+  **TCP Server + 本地端口 23**，这样 HA 才能连上。
+- 串口参数目前是 `115200, 8N1, None`。
+
+**接电后请确认（重要）**：
+
+1. 继电器模块的波特率必须与透传设备串口参数一致。手册默认模块为 `38400`
+   （铁壳系列 `9600`）。如果接电后开关无响应，先进透传设备 Web 页
+   「Serial Port Setting」把波特率改成模块的值，保存后设备会重启。
+2. 确认无误后，到集成的「配置」里把「回读状态」打开（read_state=True），
+   点按后 UI 会在 10 秒内由轮询校正为硬件真实状态。
+3. 透传设备同样只允许一个 TCP 连接，调试时先停用集成。
