@@ -1,12 +1,12 @@
 {
   "domain": "modbus_relay",
   "name": "Modbus RTU 多路继电器",
-  "codeowners": [],
+  "codeowners": ["@fengxs2018"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://www.zskjdg.com",
+  "documentation": "https://github.com/fengxs2018/ha-modbus-relay",
   "integration_type": "device",
   "iot_class": "local_polling",
-  "issue_tracker": "",
+  "issue_tracker": "https://github.com/fengxs2018/ha-modbus-relay/issues",
   "version": "1.0.0"
 }
